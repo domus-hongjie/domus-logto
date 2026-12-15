@@ -171,7 +171,7 @@ const getAdminTenantEndpoint = () => {
 
 export const adminTenantEndpoint = getAdminTenantEndpoint();
 
-export const mainTitle = isCloud ? 'Logto Cloud' : 'Logto Console';
+export const mainTitle = isCloud ? 'Logto Cloud' : 'Domus 认证授权管理平台';
 
 // The threshold days to show the convert to production card in the get started page
 export const convertToProductionThresholdDays = 7;

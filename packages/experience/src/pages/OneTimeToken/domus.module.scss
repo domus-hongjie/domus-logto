@@ -1,0 +1,27 @@
+.progress {
+  margin: auto;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 600;
+
+  &::after {
+    content: '';
+    width: 44px;
+    height: 3px;
+    border-radius: 3px;
+    background: #1ac4bf;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .progress::after {
+    animation: breathe 900ms ease-in-out infinite alternate;
+  }
+}
+
+@keyframes breathe {
+  from { transform: scaleX(0.3); }
+  to { transform: scaleX(1); }
+}

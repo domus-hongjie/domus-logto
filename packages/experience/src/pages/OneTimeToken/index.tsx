@@ -22,7 +22,10 @@ import useNavigateToSignIn from '@/hooks/use-navigate-to-sign-in';
 import useNavigateWithPreservedSearchParams from '@/hooks/use-navigate-with-preserved-search-params';
 import useSubmitInteractionErrorHandler from '@/hooks/use-submit-interaction-error-handler';
 import useTerms from '@/hooks/use-terms';
-import LoadingLayer from '@/shared/components/LoadingLayer';
+import domusIcon from '@/shared/assets/domus.png';
+import { LoadingMask } from '@/shared/components/LoadingLayer';
+
+import styles from './domus.module.scss';
 
 const OneTimeToken = () => {
   const [params] = useSearchParams();
@@ -211,6 +214,13 @@ const OneTimeToken = () => {
     termsValidation,
   ]);
 
-  return isLoading ? <LoadingLayer /> : null;
+  return isLoading ? (
+    <LoadingMask>
+      <div className={styles.progress} role="status">
+        <img src={domusIcon} width="44" height="44" alt="" />
+        Domus
+      </div>
+    </LoadingMask>
+  ) : null;
 };
 export default OneTimeToken;

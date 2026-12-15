@@ -6,8 +6,6 @@ import { useTranslation } from 'react-i18next';
 import ContactIcon from '@/assets/icons/contact-us.svg?react';
 import CubeIcon from '@/assets/icons/cube.svg?react';
 import DocumentIcon from '@/assets/icons/document-nav-button.svg?react';
-import CloudLogo from '@/assets/images/cloud-logo.svg?react';
-import Logo from '@/assets/images/logo.svg?react';
 import { githubReleasesLink } from '@/consts';
 import { isCloud } from '@/consts/env';
 import DynamicT from '@/ds-components/DynamicT';
@@ -15,6 +13,7 @@ import Spacer from '@/ds-components/Spacer';
 import TextLink from '@/ds-components/TextLink';
 import useDocumentationUrl from '@/hooks/use-documentation-url';
 import useTenantPathname from '@/hooks/use-tenant-pathname';
+import domusIcon from '@/domus.png';
 import { onKeyDownHandler } from '@/utils/a11y';
 
 import ContactModal from './ContactModal';
@@ -36,21 +35,23 @@ type Props = {
 function Topbar({ className, hideTenantSelector, hideTitle }: Props) {
   const { t } = useTranslation(undefined, { keyPrefix: 'admin_console' });
   const { navigate } = useTenantPathname();
-  const LogtoLogo = isCloud ? CloudLogo : Logo;
 
   return (
     <div className={classNames(styles.topbar, className)}>
-      <LogtoLogo
+      <button
+        type="button"
         className={styles.logo}
         onClick={() => {
           navigate('/');
         }}
-      />
+      >
+        <img src={domusIcon} width="28" height="28" alt="Domus" />
+      </button>
       {isCloud && !hideTenantSelector && <TenantSelector />}
       {!isCloud && !hideTitle && (
         <>
           <div className={styles.line} />
-          <div className={styles.text}>{t('title')}</div>
+          <div className={styles.text}>{isCloud ? t('title') : 'Domus 认证授权管理平台'}</div>
         </>
       )}
       <Spacer />
